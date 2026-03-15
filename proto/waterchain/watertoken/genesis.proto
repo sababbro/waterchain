@@ -1,0 +1,17 @@
+syntax = "proto3";
+package waterchain.watertoken;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "waterchain/watertoken/params.proto";
+
+option go_package = "waterchain/x/watertoken/types";
+
+// GenesisState defines the watertoken module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}

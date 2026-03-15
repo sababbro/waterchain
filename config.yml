@@ -1,0 +1,25 @@
+version: 1
+validation: sovereign
+accounts:
+  - name: alice
+    coins:
+      - 500000000000000uwtr
+  - name: bob
+    coins:
+      - 500000000000000uwtr
+client:
+  openapi:
+    path: docs/static/openapi.yml
+faucet:
+  name: bob
+  coins:
+    - 10000000uwtr
+validators:
+  - name: alice
+    bonded: 100000000uwtr
+  - name: validator1
+    bonded: 100000000uwtr
+  - name: validator2
+    bonded: 200000000uwtr
+  - name: validator3
+    bonded: 300000000uwtr

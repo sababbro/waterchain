@@ -1,0 +1,15 @@
+syntax = "proto3";
+package waterchain.crowdfunding;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "waterchain/x/crowdfunding/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "waterchain/x/crowdfunding/Params";
+  option (gogoproto.equal) = true;
+
+  
+}
