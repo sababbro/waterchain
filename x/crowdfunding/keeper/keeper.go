@@ -23,19 +23,16 @@ type (
         authority string
         
 		
-        watertokenKeeper types.WatertokenKeeper
-        projectregistryKeeper types.ProjectregistryKeeper
+		bankKeeper types.BankKeeper
 	}
 )
 
 func NewKeeper(
-    cdc codec.BinaryCodec,
+	cdc codec.BinaryCodec,
 	storeService store.KVStoreService,
-    logger log.Logger,
+	logger log.Logger,
 	authority string,
-    
-    watertokenKeeper types.WatertokenKeeper,
-    projectregistryKeeper types.ProjectregistryKeeper,
+	bankKeeper types.BankKeeper,
 ) Keeper {
 	if _, err := sdk.AccAddressFromBech32(authority); err != nil {
 		panic(fmt.Sprintf("invalid authority address: %s", authority))
@@ -46,9 +43,7 @@ func NewKeeper(
 		storeService: storeService,
 		authority:    authority,
 		logger:       logger,
-		
-		watertokenKeeper: watertokenKeeper,
-		projectregistryKeeper: projectregistryKeeper,
+		bankKeeper:            bankKeeper,
 	}
 }
 

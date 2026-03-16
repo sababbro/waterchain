@@ -1,0 +1,37 @@
+panic: can't resolve type waterchain/x/crowdfunding/types/types.ProjectregistryKeeper for waterchain/x/crowdfunding/module.ProvideModule (D:/the water chain/waterchain/x/crowdfunding/module/module.go:203):
+		while resolving:
+			types.ProjectregistryKeeper for waterchain/x/crowdfunding/module.ProvideModule (D:/the water chain/waterchain/x/crowdfunding/module/module.go:203)
+			store.KVStoreService for waterchain/x/crowdfunding/module.ProvideModule (D:/the water chain/waterchain/x/crowdfunding/module/module.go:203)
+			store.KVStoreService for waterchain/x/projectregistry/module.ProvideModule (D:/the water chain/waterchain/x/projectregistry/module/module.go:201)
+			types.ParamSubspace for github.com/cosmos/cosmos-sdk/x/gov.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/gov/module.go:189)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/distribution.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/distribution/module.go:232)
+			types.DistributionKeeper for github.com/cosmos/cosmos-sdk/x/gov.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/gov/module.go:189)
+			depinject.OwnModuleKey for github.com/cosmos/cosmos-sdk/x/gov.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/gov/module.go:189)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/gov.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/gov/module.go:189)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/staking.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/staking/module.go:221)
+			types.StakingKeeper for waterchain/x/watertoken/module.ProvideModule (D:/the water chain/waterchain/x/watertoken/module/module.go:202)
+			store.KVStoreService for waterchain/x/watertoken/module.ProvideModule (D:/the water chain/waterchain/x/watertoken/module/module.go:202)
+			store.KVStoreService for cosmossdk.io/x/circuit.ProvideModule (C:/Users/nofel/go/pkg/mod/cosmossdk.io/x/circuit@v0.1.1/module.go:150)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/consensus.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/consensus/module.go:117)
+			exported.Subspace for github.com/cosmos/cosmos-sdk/x/crisis.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/crisis/module.go:197)
+			depinject.ModuleKey for github.com/cosmos/cosmos-sdk/x/params.ProvideSubspace (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/params/module.go:146)
+			exported.Subspace for github.com/cosmos/cosmos-sdk/x/auth.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/auth/module.go:209)
+			func() types.AccountI for github.com/cosmos/cosmos-sdk/x/auth.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/auth/module.go:209)
+			types.RandomGenesisAccountsFn for github.com/cosmos/cosmos-sdk/x/auth.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/auth/module.go:209)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/auth.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/auth/module.go:209)
+			types.AccountKeeper for github.com/cosmos/cosmos-sdk/x/bank.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/bank/module.go:227)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/bank.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/bank/module.go:227)
+			types.SupplyKeeper for github.com/cosmos/cosmos-sdk/x/crisis.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/crisis/module.go:197)
+			types.AppOptions for github.com/cosmos/cosmos-sdk/x/crisis.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/crisis/module.go:197)
+			types.InterfaceRegistry for github.com/cosmos/cosmos-sdk/runtime.ProvideApp (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/runtime/module.go:84)
+			*runtime.AppBuilder for github.com/cosmos/cosmos-sdk/runtime.ProvideKVStoreService (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/runtime/module.go:232)
+			depinject.ModuleKey for github.com/cosmos/cosmos-sdk/runtime.ProvideKVStoreService (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/runtime/module.go:232)
+			store.KVStoreService for github.com/cosmos/cosmos-sdk/x/crisis.ProvideModule (C:/Users/nofel/go/pkg/mod/github.com/cosmos/cosmos-sdk@v0.50.14/x/crisis/module.go:197)
+			map[string]appmodule.AppModule for waterchain/cmd/waterchaind/cmd.NewRootCmd (D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:34)
+	
+
+goroutine 1 [running]:
+waterchain/cmd/waterchaind/cmd.NewRootCmd()
+	D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:47 +0xc65
+main.main()
+	D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x1f

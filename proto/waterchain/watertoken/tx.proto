@@ -20,6 +20,9 @@ service Msg {
   rpc UpdateParams (MsgUpdateParams) returns (MsgUpdateParamsResponse);
   rpc Mint         (MsgMint        ) returns (MsgMintResponse        );
   rpc Burn         (MsgBurn        ) returns (MsgBurnResponse        );
+  rpc Transfer     (MsgTransfer    ) returns (MsgTransferResponse    );
+  rpc Delegate     (MsgDelegate    ) returns (MsgDelegateResponse    );
+  rpc Stake        (MsgStake       ) returns (MsgStakeResponse       );
 }
 // MsgUpdateParams is the Msg/UpdateParams request type.
 message MsgUpdateParams {
@@ -54,4 +57,31 @@ message MsgBurn {
 }
 
 message MsgBurnResponse {}
+
+message MsgTransfer {
+  option (cosmos.msg.v1.signer) = "creator";
+  string                   creator  = 1;
+  string                   receiver = 2;
+  cosmos.base.v1beta1.Coin amount   = 3 [(gogoproto.nullable) = false];
+}
+
+message MsgTransferResponse {}
+
+message MsgDelegate {
+  option (cosmos.msg.v1.signer) = "creator";
+  string                   creator   = 1;
+  string                   validator = 2;
+  cosmos.base.v1beta1.Coin amount    = 3 [(gogoproto.nullable) = false];
+}
+
+message MsgDelegateResponse {}
+
+message MsgStake {
+  option (cosmos.msg.v1.signer) = "creator";
+  string                   creator          = 1;
+  cosmos.base.v1beta1.Coin amount           = 2 [(gogoproto.nullable) = false];
+  string                   validatorAddress = 3;
+}
+
+message MsgStakeResponse {}
 

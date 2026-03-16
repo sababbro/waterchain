@@ -17,6 +17,31 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					Use:       "params",
 					Short:     "Shows the parameters of the module",
 				},
+				{
+			RpcMethod: "ProjectAll",
+			Use: "list-project",
+			Short: "List all project",
+		},
+		{
+			RpcMethod: "Project",
+			Use: "show-project [id]",
+			Short: "Shows a project by id",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "id"}},
+		},
+		{
+					RpcMethod: "ListProjects",
+					Use: "list-projects",
+					Short: "Query list-projects",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{},
+				},
+
+				{
+					RpcMethod: "ShowProject",
+					Use: "show-project [id]",
+					Short: "Query show-project",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "id"},},
+				},
+
 				// this line is used by ignite scaffolding # autocli/query
 			},
 		},
@@ -28,7 +53,13 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					RpcMethod: "UpdateParams",
 					Skip:       true, // skipped because authority gated
 				},
-				// this line is used by ignite scaffolding # autocli/tx
+				{
+			RpcMethod: "CreateProject",
+			Use: "create-project [name] [location] [funding-goal] [water-capacity] [people-served]",
+			Short: "Send a create-project tx",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "name"}, {ProtoField: "location"}, {ProtoField: "fundingGoal"}, {ProtoField: "waterCapacity"}, {ProtoField: "peopleServed"},},
+		},
+		// this line is used by ignite scaffolding # autocli/tx
 			},
 		},
 	}

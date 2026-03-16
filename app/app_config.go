@@ -54,15 +54,15 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	watertokenmodulev1 "waterchain/api/waterchain/watertoken/module"
-_ "waterchain/x/watertoken/module" // import for side-effects
-watertokenmoduletypes "waterchain/x/watertoken/types"
-projectregistrymodulev1 "waterchain/api/waterchain/projectregistry/module"
-_ "waterchain/x/projectregistry/module" // import for side-effects
-projectregistrymoduletypes "waterchain/x/projectregistry/types"
-crowdfundingmodulev1 "waterchain/api/waterchain/crowdfunding/module"
-_ "waterchain/x/crowdfunding/module" // import for side-effects
-crowdfundingmoduletypes "waterchain/x/crowdfunding/types"
-// this line is used by starport scaffolding # stargate/app/moduleImport
+	_ "waterchain/x/watertoken/module" // import for side-effects
+	watertokenmoduletypes "waterchain/x/watertoken/types"
+	projectregistrymodulev1 "waterchain/api/waterchain/projectregistry/module"
+	_ "waterchain/x/projectregistry/module" // import for side-effects
+	projectregistrymoduletypes "waterchain/x/projectregistry/types"
+	crowdfundingmodulev1 "waterchain/api/waterchain/crowdfunding/module"
+	_ "waterchain/x/crowdfunding/module" // import for side-effects
+	crowdfundingmoduletypes "waterchain/x/crowdfunding/types"
+	// this line is used by starport scaffolding # stargate/app/moduleImport
 )
 
 var (
@@ -100,16 +100,16 @@ var (
 		circuittypes.ModuleName,
 		// chain modules
 		watertokenmoduletypes.ModuleName,
-projectregistrymoduletypes.ModuleName,
-crowdfundingmoduletypes.ModuleName,
-// this line is used by starport scaffolding # stargate/app/initGenesis
+		projectregistrymoduletypes.ModuleName,
+		crowdfundingmoduletypes.ModuleName,
+		// this line is used by starport scaffolding # stargate/app/initGenesis
 	}
 
 	// During begin block slashing happens after distr.BeginBlocker so that
-    // there is nothing left over in the validator fee pool, so as to keep the
-    // CanWithdrawInvariant invariant.
-    // NOTE: staking module is required if HistoricalEntries param > 0
-    // NOTE: capability module's beginblocker must come before any modules using capabilities (e.g. IBC)
+	// there is nothing left over in the validator fee pool, so as to keep the
+	// CanWithdrawInvariant invariant.
+	// NOTE: staking module is required if HistoricalEntries param > 0
+	// NOTE: capability module's beginblocker must come before any modules using capabilities (e.g. IBC)
 	beginBlockers = []string{
 		// cosmos sdk modules
 		minttypes.ModuleName,
@@ -127,9 +127,9 @@ crowdfundingmoduletypes.ModuleName,
 		ibcfeetypes.ModuleName,
 		// chain modules
 		watertokenmoduletypes.ModuleName,
-projectregistrymoduletypes.ModuleName,
-crowdfundingmoduletypes.ModuleName,
-// this line is used by starport scaffolding # stargate/app/beginBlockers
+		projectregistrymoduletypes.ModuleName,
+		crowdfundingmoduletypes.ModuleName,
+		// this line is used by starport scaffolding # stargate/app/beginBlockers
 	}
 
 	endBlockers = []string{
@@ -148,9 +148,9 @@ crowdfundingmoduletypes.ModuleName,
 		ibcfeetypes.ModuleName,
 		// chain modules
 		watertokenmoduletypes.ModuleName,
-projectregistrymoduletypes.ModuleName,
-crowdfundingmoduletypes.ModuleName,
-// this line is used by starport scaffolding # stargate/app/endBlockers
+		projectregistrymoduletypes.ModuleName,
+		crowdfundingmoduletypes.ModuleName,
+		// this line is used by starport scaffolding # stargate/app/endBlockers
 	}
 
 	preBlockers = []string{
@@ -171,7 +171,8 @@ crowdfundingmoduletypes.ModuleName,
 		{Account: ibcfeetypes.ModuleName},
 		{Account: icatypes.ModuleName},
 		{Account: watertokenmoduletypes.ModuleName, Permissions: []string{authtypes.Minter, authtypes.Burner, authtypes.Staking}},
-// this line is used by starport scaffolding # stargate/app/maccPerms
+		{Account: projectregistrymoduletypes.ModuleName, Permissions: []string{authtypes.Minter, authtypes.Burner, authtypes.Staking}},
+		// this line is used by starport scaffolding # stargate/app/maccPerms
 	}
 
 	// blocked account addresses
@@ -244,81 +245,81 @@ crowdfundingmoduletypes.ModuleName,
 				}),
 			},
 			{
-                Name:   slashingtypes.ModuleName,
-                Config: appconfig.WrapAny(&slashingmodulev1.Module{}),
-            },
-            {
-                Name:   paramstypes.ModuleName,
-                Config: appconfig.WrapAny(&paramsmodulev1.Module{}),
-            },
-            {
-                Name:   "tx",
-                Config: appconfig.WrapAny(&txconfigv1.Config{}),
-            },
-            {
-                Name:   genutiltypes.ModuleName,
-                Config: appconfig.WrapAny(&genutilmodulev1.Module{}),
-            },
-            {
-                Name:   authz.ModuleName,
-                Config: appconfig.WrapAny(&authzmodulev1.Module{}),
-            },
-            {
-                Name:   upgradetypes.ModuleName,
-                Config: appconfig.WrapAny(&upgrademodulev1.Module{}),
-            },
-            {
-                Name:   distrtypes.ModuleName,
-                Config: appconfig.WrapAny(&distrmodulev1.Module{}),
-            },
-            {
-                Name:   evidencetypes.ModuleName,
-                Config: appconfig.WrapAny(&evidencemodulev1.Module{}),
-            },
-            {
-                Name:   minttypes.ModuleName,
-                Config: appconfig.WrapAny(&mintmodulev1.Module{}),
-            },
-            {
-                Name: group.ModuleName,
-                Config: appconfig.WrapAny(&groupmodulev1.Module{
-                    MaxExecutionPeriod: durationpb.New(time.Second * 1209600),
-                    MaxMetadataLen:     255,
-                }),
-            },
-            {
-                Name:   feegrant.ModuleName,
-                Config: appconfig.WrapAny(&feegrantmodulev1.Module{}),
-            },
-            {
-                Name:   govtypes.ModuleName,
-                Config: appconfig.WrapAny(&govmodulev1.Module{}),
-            },
-            {
-                Name:   crisistypes.ModuleName,
-                Config: appconfig.WrapAny(&crisismodulev1.Module{}),
-            },
-            {
-                Name:   consensustypes.ModuleName,
-                Config: appconfig.WrapAny(&consensusmodulev1.Module{}),
-            },
-            {
-                Name:   circuittypes.ModuleName,
-                Config: appconfig.WrapAny(&circuitmodulev1.Module{}),
-            },
+				Name:   slashingtypes.ModuleName,
+				Config: appconfig.WrapAny(&slashingmodulev1.Module{}),
+			},
+			{
+				Name:   paramstypes.ModuleName,
+				Config: appconfig.WrapAny(&paramsmodulev1.Module{}),
+			},
+			{
+				Name:   "tx",
+				Config: appconfig.WrapAny(&txconfigv1.Config{}),
+			},
+			{
+				Name:   genutiltypes.ModuleName,
+				Config: appconfig.WrapAny(&genutilmodulev1.Module{}),
+			},
+			{
+				Name:   authz.ModuleName,
+				Config: appconfig.WrapAny(&authzmodulev1.Module{}),
+			},
+			{
+				Name:   upgradetypes.ModuleName,
+				Config: appconfig.WrapAny(&upgrademodulev1.Module{}),
+			},
+			{
+				Name:   distrtypes.ModuleName,
+				Config: appconfig.WrapAny(&distrmodulev1.Module{}),
+			},
+			{
+				Name:   evidencetypes.ModuleName,
+				Config: appconfig.WrapAny(&evidencemodulev1.Module{}),
+			},
+			{
+				Name:   minttypes.ModuleName,
+				Config: appconfig.WrapAny(&mintmodulev1.Module{}),
+			},
+			{
+				Name: group.ModuleName,
+				Config: appconfig.WrapAny(&groupmodulev1.Module{
+					MaxExecutionPeriod: durationpb.New(time.Second * 1209600),
+					MaxMetadataLen:     255,
+				}),
+			},
+			{
+				Name:   feegrant.ModuleName,
+				Config: appconfig.WrapAny(&feegrantmodulev1.Module{}),
+			},
+			{
+				Name:   govtypes.ModuleName,
+				Config: appconfig.WrapAny(&govmodulev1.Module{}),
+			},
+			{
+				Name:   crisistypes.ModuleName,
+				Config: appconfig.WrapAny(&crisismodulev1.Module{}),
+			},
+			{
+				Name:   consensustypes.ModuleName,
+				Config: appconfig.WrapAny(&consensusmodulev1.Module{}),
+			},
+			{
+				Name:   circuittypes.ModuleName,
+				Config: appconfig.WrapAny(&circuitmodulev1.Module{}),
+			},
 			{
 				Name:   watertokenmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&watertokenmodulev1.Module{}),
 			},
-{
+			{
 				Name:   projectregistrymoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&projectregistrymodulev1.Module{}),
 			},
-{
+			{
 				Name:   crowdfundingmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&crowdfundingmodulev1.Module{}),
 			},
-// this line is used by starport scaffolding # stargate/app/moduleConfig
+			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},
 	})
 )

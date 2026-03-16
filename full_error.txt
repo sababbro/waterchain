@@ -1,0 +1,179 @@
+﻿.\waterchaind.exe : panic: Multiple implementations found for interface types.WatertokenKeeper: 
+At line:1 char:1
++ .\waterchaind.exe init test --chain-id waterchain-1 2>&1 | Out-File - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (panic: Multiple...ertokenKeeper: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+	  cosmossdk.io/api/cosmos/distribution/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/x/crisis/keeper/*keeper.Keeper
+	  cosmossdk.io/x/nft/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/distribution/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/params/keeper/keeper.Keeper
+	  cosmossdk.io/store/types/*types.KVStoreKey
+	  cosmossdk.io/x/feegrant/keeper/keeper.Keeper
+	  cosmossdk.io/api/cosmos/crisis/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/app/v1alpha1/*appv1alpha1.Config
+	  waterchain/api/waterchain/crowdfunding/module/*module.Module
+	  github.com/cosmos/cosmos-sdk/runtime/[]runtime.BaseAppOption
+	  cosmossdk.io/api/cosmos/evidence/module/v1/*modulev1.Module
+	  cosmossdk.io/core/appmodule/map[string]appmodule.AppModule
+	  cosmossdk.io/api/cosmos/group/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/x/bank/keeper/keeper.BaseKeeper
+	  waterchain/x/projectregistry/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/params/types/map[string]types.KeyTable
+	  cosmossdk.io/x/tx/signing/[]signing.CustomGetSigner
+	  waterchain/api/waterchain/watertoken/module/*module.Module
+	  github.com/cosmos/cosmos-sdk/x/auth/keeper/keeper.AccountKeeper
+	  cosmossdk.io/api/cosmos/slashing/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/feegrant/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/circuit/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/authz/module/v1/*modulev1.Module
+	  waterchain/x/watertoken/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/consensus/keeper/keeper.Keeper
+	  cosmossdk.io/x/circuit/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/gov/types/v1beta1/[]v1beta1.HandlerRoute
+	  github.com/cosmos/cosmos-sdk/x/staking/keeper/*keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/baseapp/*baseapp.MsgServiceRouter
+	  github.com/cosmos/cosmos-sdk/baseapp/*baseapp.GRPCQueryRouter
+	  cosmossdk.io/api/cosmos/nft/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/x/gov/keeper/*keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/slashing/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/auth/tx/tx.ConfigOptions
+	  github.com/cosmos/cosmos-sdk/x/authz/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/types/module/module.BasicManager
+	  cosmossdk.io/api/cosmos/mint/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/runtime/*runtime.AppBuilder
+	  github.com/cosmos/cosmos-sdk/codec/*codec.LegacyAmino
+	  cosmossdk.io/api/cosmos/genutil/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/app/runtime/v1alpha1/*runtimev1alpha1.Module
+	  cosmossdk.io/api/cosmos/bank/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/params/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/x/mint/keeper/keeper.Keeper
+	  github.com/cosmos/cosmos-sdk/x/staking/types/map[string]types.StakingHooksWrapper
+	  cosmossdk.io/store/types/*types.MemoryStoreKey
+	  cosmossdk.io/api/cosmos/auth/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/consensus/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/upgrade/module/v1/*modulev1.Module
+	  cosmossdk.io/x/evidence/keeper/keeper.Keeper
+	  cosmossdk.io/api/cosmos/gov/module/v1/*modulev1.Module
+	  cosmossdk.io/x/upgrade/keeper/*keeper.Keeper
+	  waterchain/api/waterchain/projectregistry/module/*module.Module
+	  cosmossdk.io/store/types/*types.TransientStoreKey
+	  cosmossdk.io/api/cosmos/staking/module/v1/*modulev1.Module
+	  github.com/cosmos/cosmos-sdk/x/group/keeper/keeper.Keeper
+	  cosmossdk.io/api/cosmos/vesting/module/v1/*modulev1.Module
+	  cosmossdk.io/api/cosmos/tx/config/v1/*configv1.Config
+	  github.com/cosmos/cosmos-sdk/x/params/types/types.Subspace
+	goroutine 1 [running]:
+	cosmossdk.io/depinject.getStackTrace(...)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:193
+	cosmossdk.io/depinject.provide(0x21b53a47e620, 0x21b53afaad90, {0x21b53a709ec0?, 0x270f?, 0x21b53a5cfb00?})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:52 +0x1fc
+	cosmossdk.io/depinject/appconfig.Compose.ProvideInModule.func11(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:40 +0x77
+	cosmossdk.io/depinject.containerConfig.apply(0x7ff6cafb64be?, 0x2000?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	cosmossdk.io/depinject/appconfig.Compose.Configs.func15(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53b11f5e8?, 0x7ff6cafc839c?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	waterchain/app.AppConfig.Configs.func1(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53b11f668?, 0x7ff6cb019005?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	waterchain/cmd/waterchaind/cmd.NewRootCmd.Configs.func3(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53a283ce0?, 0x0?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	cosmossdk.io/depinject.doInject(0x21b53a8be360, {0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00?, 0x21b53b3cfa00?}, 
+{0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:74 +0x2eb
+	cosmossdk.io/depinject.inject({0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00, 0x21b53b3cfa00}, {0x7ff6cea12800, 
+0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:45 +0x2af
+	cosmossdk.io/depinject.Inject({0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:19 +0x7a
+	waterchain/cmd/waterchaind/cmd.NewRootCmd()
+		D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:34 +0x2b2
+	main.main()
+		D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x17
+	
+	goroutine 1 [running]:
+	cosmossdk.io/depinject.getStackTrace()
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:193 +0x2e
+	cosmossdk.io/depinject/appconfig.Compose.Configs.func15(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:176 +0x7a
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53b11f5e8?, 0x7ff6cafc839c?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	waterchain/app.AppConfig.Configs.func1(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53b11f668?, 0x7ff6cb019005?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	waterchain/cmd/waterchaind/cmd.NewRootCmd.Configs.func3(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53a283ce0?, 0x0?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	cosmossdk.io/depinject.doInject(0x21b53a8be360, {0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00?, 0x21b53b3cfa00?}, 
+{0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:74 +0x2eb
+	cosmossdk.io/depinject.inject({0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00, 0x21b53b3cfa00}, {0x7ff6cea12800, 
+0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:45 +0x2af
+	cosmossdk.io/depinject.Inject({0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:19 +0x7a
+	waterchain/cmd/waterchaind/cmd.NewRootCmd()
+		D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:34 +0x2b2
+	main.main()
+		D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x17
+	
+	goroutine 1 [running]:
+	cosmossdk.io/depinject.getStackTrace()
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:193 +0x2e
+	waterchain/app.AppConfig.Configs.func1(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:176 +0x7a
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53b11f668?, 0x7ff6cb019005?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	waterchain/cmd/waterchaind/cmd.NewRootCmd.Configs.func3(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:174 +0x66
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53a283ce0?, 0x0?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	cosmossdk.io/depinject.doInject(0x21b53a8be360, {0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00?, 0x21b53b3cfa00?}, 
+{0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:74 +0x2eb
+	cosmossdk.io/depinject.inject({0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00, 0x21b53b3cfa00}, {0x7ff6cea12800, 
+0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:45 +0x2af
+	cosmossdk.io/depinject.Inject({0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:19 +0x7a
+	waterchain/cmd/waterchaind/cmd.NewRootCmd()
+		D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:34 +0x2b2
+	main.main()
+		D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x17
+	
+	goroutine 1 [running]:
+	cosmossdk.io/depinject.getStackTrace()
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:193 +0x2e
+	waterchain/cmd/waterchaind/cmd.NewRootCmd.Configs.func3(0x21b53a47e620)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:176 +0x7a
+	cosmossdk.io/depinject.containerConfig.apply(0x21b53a283ce0?, 0x0?)
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/config.go:186 +0x19
+	cosmossdk.io/depinject.doInject(0x21b53a8be360, {0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00?, 0x21b53b3cfa00?}, 
+{0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:74 +0x2eb
+	cosmossdk.io/depinject.inject({0x7ff6cea4f790, 0x21b53ab91d40}, {0x7ff6cea12f00, 0x21b53b3cfa00}, {0x7ff6cea12800, 
+0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:45 +0x2af
+	cosmossdk.io/depinject.Inject({0x7ff6cea12800, 0x21b53b3cf960}, {0x21b53ab92720, 0x3, 0x3})
+		C:/Users/nofel/go/pkg/mod/cosmossdk.io/depinject@v1.1.0/inject.go:19 +0x7a
+	waterchain/cmd/waterchaind/cmd.NewRootCmd()
+		D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:34 +0x2b2
+	main.main()
+		D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x17
+	
+
+goroutine 1 [running]:
+waterchain/cmd/waterchaind/cmd.NewRootCmd()
+	D:/the water chain/waterchain/cmd/waterchaind/cmd/root.go:47 +0x768
+main.main()
+	D:/the water chain/waterchain/cmd/waterchaind/main.go:15 +0x17

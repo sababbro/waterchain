@@ -1,6 +1,9 @@
 syntax = "proto3";
 package waterchain.watertoken.module;
 
+option go_package = "waterchain/x/watertoken";
+
+
 import "cosmos/app/v1alpha1/module.proto";
 
 // Module is the config object for the module.

@@ -31,6 +31,18 @@ const (
 	// TODO: Determine the simulation weight value
 	defaultWeightMsgBurn int = 100
 
+	opWeightMsgTransfer = "op_weight_msg_transfer"
+	// TODO: Determine the simulation weight value
+	defaultWeightMsgTransfer int = 100
+
+	opWeightMsgDelegate = "op_weight_msg_delegate"
+	// TODO: Determine the simulation weight value
+	defaultWeightMsgDelegate int = 100
+
+	opWeightMsgStake = "op_weight_msg_stake"
+	// TODO: Determine the simulation weight value
+	defaultWeightMsgStake int = 100
+
 	// this line is used by starport scaffolding # simapp/module/const
 )
 
@@ -76,6 +88,39 @@ func (am AppModule) WeightedOperations(simState module.SimulationState) []simtyp
 		watertokensimulation.SimulateMsgBurn(am.accountKeeper, am.bankKeeper, am.keeper),
 	))
 
+	var weightMsgTransfer int
+	simState.AppParams.GetOrGenerate(opWeightMsgTransfer, &weightMsgTransfer, nil,
+		func(_ *rand.Rand) {
+			weightMsgTransfer = defaultWeightMsgTransfer
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgTransfer,
+		watertokensimulation.SimulateMsgTransfer(am.accountKeeper, am.bankKeeper, am.keeper),
+	))
+
+	var weightMsgDelegate int
+	simState.AppParams.GetOrGenerate(opWeightMsgDelegate, &weightMsgDelegate, nil,
+		func(_ *rand.Rand) {
+			weightMsgDelegate = defaultWeightMsgDelegate
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgDelegate,
+		watertokensimulation.SimulateMsgDelegate(am.accountKeeper, am.bankKeeper, am.keeper),
+	))
+
+	var weightMsgStake int
+	simState.AppParams.GetOrGenerate(opWeightMsgStake, &weightMsgStake, nil,
+		func(_ *rand.Rand) {
+			weightMsgStake = defaultWeightMsgStake
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgStake,
+		watertokensimulation.SimulateMsgStake(am.accountKeeper, am.bankKeeper, am.keeper),
+	))
+
 	// this line is used by starport scaffolding # simapp/module/operation
 
 	return operations
@@ -97,6 +142,30 @@ simulation.NewWeightedProposalMsg(
 	defaultWeightMsgBurn,
 	func(r *rand.Rand, ctx sdk.Context, accs []simtypes.Account) sdk.Msg {
 		watertokensimulation.SimulateMsgBurn(am.accountKeeper, am.bankKeeper, am.keeper)
+		return nil
+	},
+),
+simulation.NewWeightedProposalMsg(
+	opWeightMsgTransfer,
+	defaultWeightMsgTransfer,
+	func(r *rand.Rand, ctx sdk.Context, accs []simtypes.Account) sdk.Msg {
+		watertokensimulation.SimulateMsgTransfer(am.accountKeeper, am.bankKeeper, am.keeper)
+		return nil
+	},
+),
+simulation.NewWeightedProposalMsg(
+	opWeightMsgDelegate,
+	defaultWeightMsgDelegate,
+	func(r *rand.Rand, ctx sdk.Context, accs []simtypes.Account) sdk.Msg {
+		watertokensimulation.SimulateMsgDelegate(am.accountKeeper, am.bankKeeper, am.keeper)
+		return nil
+	},
+),
+simulation.NewWeightedProposalMsg(
+	opWeightMsgStake,
+	defaultWeightMsgStake,
+	func(r *rand.Rand, ctx sdk.Context, accs []simtypes.Account) sdk.Msg {
+		watertokensimulation.SimulateMsgStake(am.accountKeeper, am.bankKeeper, am.keeper)
 		return nil
 	},
 ),

@@ -1,4 +1,5 @@
 syntax = "proto3";
+
 package waterchain.projectregistry;
 
 import "amino/amino.proto";
@@ -6,25 +7,80 @@ import "gogoproto/gogo.proto";
 import "google/api/annotations.proto";
 import "cosmos/base/query/v1beta1/pagination.proto";
 import "waterchain/projectregistry/params.proto";
+import "waterchain/projectregistry/project.proto";
 
 option go_package = "waterchain/x/projectregistry/types";
 
 // Query defines the gRPC querier service.
 service Query {
+  
   // Parameters queries the parameters of the module.
-  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+  rpc Params (QueryParamsRequest) returns (QueryParamsResponse) {
     option (google.api.http).get = "/waterchain/projectregistry/params";
+  
+  }
+  
+  // Queries a list of Project items.
+  rpc Project    (QueryGetProjectRequest) returns (QueryGetProjectResponse) {
+    option (google.api.http).get = "/waterchain/projectregistry/project/{id}";
+  
+  }
+  rpc ProjectAll (QueryAllProjectRequest) returns (QueryAllProjectResponse) {
+    option (google.api.http).get = "/waterchain/projectregistry/project";
+  
+  }
+  
+  // Queries a list of ListProjects items.
+  rpc ListProjects (QueryListProjectsRequest) returns (QueryListProjectsResponse) {
+    option (google.api.http).get = "/waterchain/projectregistry/list_projects";
+  
+  }
+  
+  // Queries a list of ShowProject items.
+  rpc ShowProject (QueryShowProjectRequest) returns (QueryShowProjectResponse) {
+    option (google.api.http).get = "/waterchain/projectregistry/show_project/{id}";
+  
   }
 }
-
 // QueryParamsRequest is request type for the Query/Params RPC method.
 message QueryParamsRequest {}
 
 // QueryParamsResponse is response type for the Query/Params RPC method.
 message QueryParamsResponse {
+  
   // params holds all the parameters of this module.
-  Params params = 1 [
-    (gogoproto.nullable) = false,
-    (amino.dont_omitempty) = true
-  ];
+  Params params = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
 }
+
+message QueryGetProjectRequest {
+  uint64 id = 1;
+}
+
+message QueryGetProjectResponse {
+  Project Project = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllProjectRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllProjectResponse {
+  repeated Project                                Project    = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryListProjectsRequest {}
+
+message QueryListProjectsResponse {
+  repeated Project Project = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryShowProjectRequest {
+  uint64 id = 1;
+}
+
+message QueryShowProjectResponse {
+  Project Project = 1 [(gogoproto.nullable) = false];
+}
+

@@ -12,12 +12,14 @@ import (
     
         type WatertokenKeeper interface {
         	// TODO Add methods imported from watertoken should be defined here
+	IsWatertokenKeeper() bool
         }
     
 
     
         type ProjectregistryKeeper interface {
         	// TODO Add methods imported from projectregistry should be defined here
+	IsProjectregistryKeeper() bool
         }
     
 
@@ -30,8 +32,8 @@ type AccountKeeper interface {
 
 // BankKeeper defines the expected interface for the Bank module.
 type BankKeeper interface {
-    SpendableCoins(context.Context, sdk.AccAddress) sdk.Coins
-    // Methods imported from bank should be defined here
+	SpendableCoins(context.Context, sdk.AccAddress) sdk.Coins
+	SendCoinsFromAccountToModule(ctx context.Context, senderAddr sdk.AccAddress, recipientModule string, amt sdk.Coins) error
 }
 
 // ParamSubspace defines the expected Subspace interface for parameters.

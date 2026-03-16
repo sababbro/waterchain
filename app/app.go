@@ -76,9 +76,9 @@ import (
 	ibckeeper "github.com/cosmos/ibc-go/v8/modules/core/keeper"
 
 	watertokenmodulekeeper "waterchain/x/watertoken/keeper"
-projectregistrymodulekeeper "waterchain/x/projectregistry/keeper"
-crowdfundingmodulekeeper "waterchain/x/crowdfunding/keeper"
-// this line is used by starport scaffolding # stargate/app/moduleImport
+	projectregistrymodulekeeper "waterchain/x/projectregistry/keeper"
+	crowdfundingmodulekeeper "waterchain/x/crowdfunding/keeper"
+	// this line is used by starport scaffolding # stargate/app/moduleImport
 
 	"waterchain/docs"
 )
@@ -148,9 +148,9 @@ type App struct {
 	ScopedKeepers             map[string]capabilitykeeper.ScopedKeeper
 
 	WatertokenKeeper watertokenmodulekeeper.Keeper
-ProjectregistryKeeper projectregistrymodulekeeper.Keeper
-CrowdfundingKeeper crowdfundingmodulekeeper.Keeper
-// this line is used by starport scaffolding # stargate/app/keeperDeclaration
+	ProjectregistryKeeper projectregistrymodulekeeper.Keeper
+	CrowdfundingKeeper crowdfundingmodulekeeper.Keeper
+	// this line is used by starport scaffolding # stargate/app/keeperDeclaration
 
 	// simulation manager
 	sm *module.SimulationManager
@@ -226,6 +226,7 @@ func New(
 				// for instance supplying a custom address codec for not using bech32 addresses.
 				// read the depinject documentation and depinject module wiring for more information
 				// on available options and how to use them.
+				// app.GetIBCKeeper,
 			),
 		)
 	)

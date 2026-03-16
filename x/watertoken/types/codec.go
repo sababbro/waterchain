@@ -16,6 +16,15 @@ func RegisterInterfaces(registry cdctypes.InterfaceRegistry) {
 registry.RegisterImplementations((*sdk.Msg)(nil),
 	&MsgBurn{},
 )
+registry.RegisterImplementations((*sdk.Msg)(nil),
+	&MsgTransfer{},
+)
+registry.RegisterImplementations((*sdk.Msg)(nil),
+	&MsgDelegate{},
+)
+registry.RegisterImplementations((*sdk.Msg)(nil),
+	&MsgStake{},
+)
 // this line is used by starport scaffolding # 3
 
 	registry.RegisterImplementations((*sdk.Msg)(nil),

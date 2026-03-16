@@ -1,6 +1,9 @@
 syntax = "proto3";
 package waterchain.crowdfunding.module;
 
+option go_package = "waterchain/x/crowdfunding";
+
+
 import "cosmos/app/v1alpha1/module.proto";
 
 // Module is the config object for the module.

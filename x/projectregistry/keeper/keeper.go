@@ -23,6 +23,7 @@ type (
         authority string
         
 		
+        bankKeeper types.BankKeeper
 	}
 )
 
@@ -32,6 +33,7 @@ func NewKeeper(
     logger log.Logger,
 	authority string,
     
+    bankKeeper types.BankKeeper,
 ) Keeper {
 	if _, err := sdk.AccAddressFromBech32(authority); err != nil {
 		panic(fmt.Sprintf("invalid authority address: %s", authority))
@@ -43,6 +45,7 @@ func NewKeeper(
 		authority:    authority,
 		logger:       logger,
 		
+		bankKeeper: bankKeeper,
 	}
 }
 
@@ -56,4 +59,7 @@ func (k Keeper) Logger() log.Logger {
 	return k.logger.With("module", fmt.Sprintf("x/%s", types.ModuleName))
 }
 
-
+// IsProjectregistryKeeper returns true to identify this keeper.
+func (k Keeper) IsProjectregistryKeeper() bool {
+	return true
+}

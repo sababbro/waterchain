@@ -62,4 +62,9 @@ func (k Keeper) Logger() log.Logger {
 	return k.logger.With("module", fmt.Sprintf("x/%s", types.ModuleName))
 }
 
+// IsWatertokenKeeper returns true to identify this keeper.
+func (k Keeper) IsWatertokenKeeper() bool {
+	return true
+}
+
 

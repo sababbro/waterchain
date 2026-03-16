@@ -17,7 +17,18 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					Use:       "params",
 					Short:     "Shows the parameters of the module",
 				},
-				// this line is used by ignite scaffolding # autocli/query
+				{
+			RpcMethod: "CampaignAll",
+			Use: "list-campaign",
+			Short: "List all campaign",
+		},
+		{
+			RpcMethod: "Campaign",
+			Use: "show-campaign [id]",
+			Short: "Shows a campaign",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "index"},},
+		},
+		// this line is used by ignite scaffolding # autocli/query
 			},
 		},
 		Tx: &autocliv1.ServiceCommandDescriptor{
@@ -28,7 +39,31 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					RpcMethod: "UpdateParams",
 					Skip:       true, // skipped because authority gated
 				},
-				// this line is used by ignite scaffolding # autocli/tx
+				{
+			RpcMethod: "CreateCampaign",
+			Use: "create-campaign [index] [projectId] [goal] [totalFunded] [status]",
+			Short: "Create a new campaign",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "index"}, {ProtoField: "projectId"}, {ProtoField: "goal"}, {ProtoField: "totalFunded"}, {ProtoField: "status"},},
+		},
+		{
+			RpcMethod: "UpdateCampaign",
+			Use: "update-campaign [index] [projectId] [goal] [totalFunded] [status]",
+			Short: "Update campaign",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "index"}, {ProtoField: "projectId"}, {ProtoField: "goal"}, {ProtoField: "totalFunded"}, {ProtoField: "status"},},
+		},
+		{
+			RpcMethod: "DeleteCampaign",
+			Use: "delete-campaign [index]",
+			Short: "Delete campaign",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "index"},},
+		},
+		{
+			RpcMethod: "Contribute",
+			Use: "contribute [campaign-id] [amount]",
+			Short: "Send a contribute tx",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "campaignId"}, {ProtoField: "amount"},},
+		},
+		// this line is used by ignite scaffolding # autocli/tx
 			},
 		},
 	}

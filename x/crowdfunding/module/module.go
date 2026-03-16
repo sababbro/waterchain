@@ -187,8 +187,6 @@ type ModuleInputs struct {
 
 	AccountKeeper types.AccountKeeper
 	BankKeeper    types.BankKeeper
-    WatertokenKeeper types.WatertokenKeeper
-    ProjectregistryKeeper types.ProjectregistryKeeper
 
     
 }
@@ -207,12 +205,11 @@ func ProvideModule(in ModuleInputs) ModuleOutputs {
 		authority = authtypes.NewModuleAddressOrBech32Address(in.Config.Authority)
 	}
 	k := keeper.NewKeeper(
-	    in.Cdc,
+		in.Cdc,
 		in.StoreService,
-	    in.Logger,
-	    authority.String(), 
-        in.WatertokenKeeper,
-        in.ProjectregistryKeeper,
+		in.Logger,
+		authority.String(),
+		in.BankKeeper,
 	)
 	m := NewAppModule(
 	    in.Cdc,

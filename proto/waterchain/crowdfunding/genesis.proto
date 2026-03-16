@@ -1,17 +1,19 @@
 syntax = "proto3";
+
 package waterchain.crowdfunding;
 
 import "amino/amino.proto";
 import "gogoproto/gogo.proto";
 import "waterchain/crowdfunding/params.proto";
+import "waterchain/crowdfunding/campaign.proto";
 
 option go_package = "waterchain/x/crowdfunding/types";
 
 // GenesisState defines the crowdfunding module's genesis state.
 message GenesisState {
+  
   // params defines all the parameters of the module.
-  Params params = 1 [
-    (gogoproto.nullable) = false,
-    (amino.dont_omitempty) = true
-  ];
+           Params   params       = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
+  repeated Campaign campaignList = 2 [(gogoproto.nullable) = false] ;
 }
+

@@ -40,6 +40,24 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 			Short: "Send a burn tx",
 			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"},},
 		},
+		{
+			RpcMethod: "Transfer",
+			Use: "transfer [receiver] [amount]",
+			Short: "Send a transfer tx",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "receiver"}, {ProtoField: "amount"},},
+		},
+		{
+			RpcMethod: "Delegate",
+			Use: "delegate [validator] [amount]",
+			Short: "Send a delegate tx",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "validator"}, {ProtoField: "amount"},},
+		},
+		{
+			RpcMethod: "Stake",
+			Use: "stake [amount] [validator-address]",
+			Short: "Send a stake tx",
+			PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}, {ProtoField: "validatorAddress"},},
+		},
 		// this line is used by ignite scaffolding # autocli/tx
 			},
 		},

@@ -1,4 +1,5 @@
 syntax = "proto3";
+
 package waterchain.crowdfunding;
 
 import "amino/amino.proto";
@@ -6,25 +7,54 @@ import "gogoproto/gogo.proto";
 import "google/api/annotations.proto";
 import "cosmos/base/query/v1beta1/pagination.proto";
 import "waterchain/crowdfunding/params.proto";
+import "waterchain/crowdfunding/campaign.proto";
+import "cosmos/base/v1beta1/coin.proto";
 
 option go_package = "waterchain/x/crowdfunding/types";
 
 // Query defines the gRPC querier service.
 service Query {
+  
   // Parameters queries the parameters of the module.
-  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+  rpc Params (QueryParamsRequest) returns (QueryParamsResponse) {
     option (google.api.http).get = "/waterchain/crowdfunding/params";
+  
+  }
+  
+  // Queries a list of Campaign items.
+  rpc Campaign    (QueryGetCampaignRequest) returns (QueryGetCampaignResponse) {
+    option (google.api.http).get = "/waterchain/crowdfunding/campaign/{index}";
+  
+  }
+  rpc CampaignAll (QueryAllCampaignRequest) returns (QueryAllCampaignResponse) {
+    option (google.api.http).get = "/waterchain/crowdfunding/campaign";
+  
   }
 }
-
 // QueryParamsRequest is request type for the Query/Params RPC method.
 message QueryParamsRequest {}
 
 // QueryParamsResponse is response type for the Query/Params RPC method.
 message QueryParamsResponse {
+  
   // params holds all the parameters of this module.
-  Params params = 1 [
-    (gogoproto.nullable) = false,
-    (amino.dont_omitempty) = true
-  ];
+  Params params = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
 }
+
+message QueryGetCampaignRequest {
+  string index = 1;
+}
+
+message QueryGetCampaignResponse {
+  Campaign campaign = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllCampaignRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllCampaignResponse {
+  repeated Campaign                               campaign   = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+

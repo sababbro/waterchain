@@ -1,0 +1,17 @@
+syntax = "proto3";
+package waterchain.projectregistry;
+
+option go_package = "waterchain/x/projectregistry/types";
+
+message Project {
+  uint64 id = 1;
+  string name = 2; 
+  string location = 3; 
+  uint64 fundingGoal = 4; 
+  uint64 fundsRaised = 5; 
+  uint64 waterCapacity = 6; 
+  uint64 peopleServed = 7; 
+  string status = 8; 
+  string creator = 9; 
+  
+}

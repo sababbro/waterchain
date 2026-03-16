@@ -1,0 +1,16 @@
+syntax = "proto3";
+package waterchain.crowdfunding;
+
+option go_package = "waterchain/x/crowdfunding/types";
+import "gogoproto/gogo.proto"; 
+import "cosmos/base/v1beta1/coin.proto"; 
+
+message Campaign {
+  string index = 1; 
+  string projectId = 2; 
+  cosmos.base.v1beta1.Coin goal = 3 [(gogoproto.nullable) = false]; 
+  cosmos.base.v1beta1.Coin totalFunded = 4 [(gogoproto.nullable) = false]; 
+  string status = 5; 
+  string creator = 6;
+}
+

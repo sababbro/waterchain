@@ -23,3 +23,19 @@ validators:
     bonded: 200000000uwtr
   - name: validator3
     bonded: 300000000uwtr
+genesis:
+  app_state:
+    staking:
+      params:
+        bond_denom: "uwtr"
+    mint:
+      params:
+        mint_denom: "uwtr"
+    crisis:
+      constant_fee:
+        denom: "uwtr"
+    gov:
+      params:
+        min_deposit:
+          - denom: "uwtr"
+            amount: "10000000"
